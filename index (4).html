@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2026년 세계·한국 반도체 산업의 시장 지표, 기업 실적 및 교차분석 대시보드. 자료 기준일 2026년 11월 17일.">
+<meta name="color-scheme" content="light">
+<title>2026 반도체 산업동향 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--ink:#111;--muted:#595959;--paper:#fff;--soft:#f5f5f5;--line:#e5e5e5;--side:238px}
+*{box-sizing:border-box}html{scroll-padding-top:95px}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.9rem,3.3vw,2.8rem);line-height:1.25;letter-spacing:-.055em}h2{font-size:1.55rem;letter-spacing:-.035em;line-height:1.35}h3{font-size:1.08rem;line-height:1.5;letter-spacing:-.025em}p+p{margin-top:12px}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,a,input,select,summary{touch-action:manipulation}
+button{cursor:pointer}button,.btn{min-height:44px;border:1px solid #888;background:#fff;padding:9px 14px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.4}
+button:hover,.btn:hover{background:#eee}button.primary,.primary{background:#111;color:white;border-color:#111}button.primary:hover{background:#333}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #111;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}.skip{position:fixed;top:10px;left:10px;z-index:200;transform:translateY(-200%);background:#111;color:#fff;padding:12px 20px}.skip:focus{transform:none}
+.topbar{height:76px;position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:18px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}.brandmark{width:32px;height:32px;border:2px solid #111;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px}.brandmark i{background:#111}.brand b{font-size:15px;letter-spacing:.1em}.brand small{font-size:12px;letter-spacing:.14em;color:var(--muted)}.topnav,.actions{display:flex;gap:10px;align-items:center}.topnav a{font-size:14px;text-decoration:none;padding:10px}.menubtn{display:none}
+.sidebar{position:fixed;top:76px;bottom:0;left:0;width:var(--side);border-right:1px solid var(--line);padding:30px 18px;background:#fafafa;z-index:30;overflow-y:auto;display:flex;flex-direction:column}.side-label{font-size:12px;color:var(--muted);letter-spacing:.13em;padding:0 14px 18px}.sidebar nav{display:grid;gap:5px}.sidebar nav a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:6px;font-size:15px;text-decoration:none;min-height:48px}.sidebar nav a:hover{background:#eee}.sidebar nav a[aria-current="location"]{background:#111;color:#fff}.navicon{width:19px;height:19px;flex-shrink:0}.side-foot{margin-top:auto;padding:40px 14px 0;font-size:13px;color:var(--muted)}.side-foot strong{display:block;color:#111}
+main{margin-left:var(--side);padding:40px clamp(20px,3.5vw,58px) 60px;max-width:1900px}.eyebrow{font-size:12px;font-weight:600;letter-spacing:.15em;color:#595959}.hero{padding:6px 0 30px;border-bottom:1px solid #111}.hero .eyebrow{margin-bottom:14px}.hero p{max-width:780px;color:var(--muted);margin-top:16px}.hero-meta{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}.hero-meta b{color:#111;font-weight:500}.section{padding-top:42px;scroll-margin-top:95px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.section-head p{font-size:14px;color:var(--muted);margin-top:6px}.tag{display:inline-flex;align-items:center;border:1px solid #bbb;background:#f7f7f7;font-size:12px;padding:3px 9px;border-radius:4px;white-space:nowrap;line-height:1.7}.tag.dark{background:#111;border-color:#111;color:white}.tag.dashed{border-style:dashed}
+.notice{padding:18px 22px;border:1px solid #ccc;border-left:3px solid #111;background:#fafafa;font-size:14px;margin-top:24px}.notice a{font-weight:600}.notice strong{margin-right:8px}.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.kpi{padding:22px;border:1px solid var(--line);border-radius:8px;min-width:0}.kpi .label{font-size:14px;font-weight:500;margin:12px 0 8px}.kpi .number{font-size:clamp(1.9rem,2.8vw,2.5rem);line-height:1.25;font-weight:650;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.kpi .unit{font-size:14px;letter-spacing:0;font-weight:400;margin-left:4px}.kpi .sub{font-size:13px;color:var(--muted);margin-top:11px}.kpi .delta{font-size:14px;margin-top:12px;font-weight:600}.kpi a{font-size:12px;color:var(--muted)}.chart-grid,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.panel{padding:24px;border:1px solid var(--line);border-radius:8px;min-width:0;background:#fff}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:15px}.muted{color:var(--muted)}.small{font-size:14px}.meta{font-size:12px;color:var(--muted);line-height:1.7}.chart-frame{height:250px;position:relative;min-width:0}.chart-frame svg{width:100%;height:100%;display:block;overflow:visible}.chart-frame text{font-family:inherit;fill:#444;font-size:12px}.chart-frame .mark{cursor:pointer}.chart-frame .mark:focus-visible{outline:none}.chart-frame .mark:focus-visible .focus-ring{stroke:#111;stroke-width:3;fill:none}.chart-frame .mark:hover .hit{fill:rgba(0,0,0,.045)}.chart-frame .hit{fill:transparent}.chart-detail{font-size:13px;background:#f5f5f5;padding:10px 12px;min-height:42px;margin:12px 0}.source-line{font-size:12px;color:#595959;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#595959}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:18px;height:9px;background:#111;display:inline-block}.swatch.hatch{background:repeating-linear-gradient(135deg,#fff 0 3px,#777 3px 4px);border:1px solid #777}.swatch.grey{background:#aaa}.gridcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.content-card{padding:22px;border:1px solid var(--line);border-radius:8px}.content-card h3{margin:10px 0}.content-card p{font-size:14px;color:#595959}.content-card .strong{font-size:26px;font-weight:650;color:#111;font-variant-numeric:tabular-nums}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 0}.flow div{padding:18px 20px;border:1px solid var(--line);margin-left:-1px;font-size:14px}.flow strong{display:block;font-size:15px;margin-bottom:6px}.flow span{color:#595959}
+.filters{display:grid;grid-template-columns:2fr repeat(3,minmax(120px,1fr));gap:14px;padding:20px;background:#f5f5f5;border-radius:8px;margin-bottom:18px}.field{min-width:0}.field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}input,select{width:100%;min-height:46px;border:1px solid #888;border-radius:5px;background:#fff;padding:9px 12px;font-size:16px}select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}.table-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:14px 0;flex-wrap:wrap}.table-wrap{overflow:auto;border-top:1px solid #111;border-bottom:1px solid #ddd;border-radius:0;max-height:680px;scrollbar-gutter:stable}.data-table{width:100%;min-width:1080px;border-collapse:collapse;font-size:14px}.data-table caption{text-align:left;padding:12px 0;color:#595959;font-size:13px}.data-table th{background:#f5f5f5;position:sticky;top:0;z-index:2;font-weight:600;text-align:left}.data-table th,.data-table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}.data-table td.numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.data-table tbody tr:hover{background:#fafafa}.data-table th button{padding:0;border:none;background:transparent;min-height:32px;border-radius:0;justify-content:start;white-space:nowrap;font-size:14px}.data-table th button::after{content:"↕";font-size:12px;margin-left:6px}.data-table th[aria-sort="ascending"] button::after{content:"↑"}.data-table th[aria-sort="descending"] button::after{content:"↓"}.data-table td:nth-child(2){min-width:240px}.data-table td:last-child{min-width:240px}.data-table .rowname{font-weight:600;display:block}.data-table .rowmeta{font-size:12px;color:#595959}.data-table summary{cursor:pointer;font-size:13px;padding:4px 0}.data-table details p{font-size:13px;max-width:320px;margin-top:8px}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}.companytable{width:100%;border-collapse:collapse;font-size:14px}.companytable th,.companytable td{text-align:left;padding:14px 12px;vertical-align:top;border-bottom:1px solid var(--line)}.companytable th{background:#f5f5f5}.companytable td strong{display:block}.issue-list{display:grid;gap:14px}.issue{display:grid;grid-template-columns:100px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:0 0 16px}.issue:last-child{border:0;padding-bottom:0}.issue p{font-size:14px;color:#595959;margin-top:5px}.conclusion{background:#111;color:#fff;padding:30px;border-radius:8px}.conclusion h3{font-size:1.4rem;max-width:780px;line-height:1.6}.conclusion p{color:#ddd;font-size:15px;margin-top:14px;max-width:900px}.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.source-item{padding:16px 18px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}.source-item a{font-size:14px;font-weight:600}.source-item p{font-size:12px;color:#595959;margin-top:6px}.source-files{margin:18px 0;background:#f5f5f5;padding:20px;font-size:13px;overflow-wrap:anywhere}.source-files li{margin:7px 0}footer{padding-top:30px;margin-top:40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#595959}.tooltip{position:fixed;background:#111;color:#fff;border-radius:5px;max-width:300px;padding:10px 13px;font-size:13px;z-index:100;pointer-events:none;box-shadow:0 4px 16px #0002}.drawer-shade{display:none}.donut-wrap{height:250px;display:grid;grid-template-columns:180px 1fr;align-items:center;gap:12px}.donut-wrap svg{width:180px;height:180px}.donut-legend{display:grid;gap:10px}.donut-legend button{font-size:13px;border:0;justify-content:space-between;padding:8px;background:#f5f5f5;text-align:left}.donut-legend b{font-variant-numeric:tabular-nums}.checkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.check{padding:18px;background:#f5f5f5;border-radius:6px}.check b{display:block;font-size:24px;letter-spacing:-.04em}.check span{font-size:13px;color:#595959}
+@media(min-width:1600px){.kpi-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi{padding:18px}.kpi .number{font-size:1.9rem}}
+@media(max-width:1180px){:root{--side:205px}.topnav{display:none}.topbar{padding:0 20px}.gridcards{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,1fr)}.donut-wrap{grid-template-columns:1fr;height:auto}.donut-wrap svg{justify-self:center}.chart-frame{height:240px}}
+@media(max-width:850px){.menubtn{display:inline-flex}.brand small{display:none}.topbar{height:68px;padding:0 16px}.topbar .actions .print{display:none}.sidebar{display:none;top:68px;width:265px;z-index:60}.sidebar.open{display:flex}.drawer-shade.open{display:block;position:fixed;inset:68px 0 0;background:#0006;z-index:50}main{margin-left:0;padding:28px 22px 45px}.section{padding-top:32px}.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.brand b{font-size:13px}.topbar .actions button{padding:9px 10px;font-size:13px}.chart-grid,.two{grid-template-columns:1fr}.donut-wrap{grid-template-columns:180px 1fr;height:250px}.sidebar nav a{font-size:16px}.source-grid{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:24px 16px 36px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:15px}.kpi .number{font-size:1.75rem}.kpi .unit{display:block;margin:3px 0 0;font-size:13px}.kpi .label{font-size:13px}.kpi .delta{font-size:12px}.kpi .sub{font-size:12px}.panel{padding:18px}.flow{grid-template-columns:1fr}.flow div{margin-left:0;margin-top:-1px}.filters{grid-template-columns:1fr}.checkgrid{grid-template-columns:1fr}.check{display:flex;justify-content:space-between;align-items:center;gap:10px}.check b{order:2}.section-head{align-items:start;flex-direction:column;gap:8px}.donut-wrap{grid-template-columns:1fr;height:auto}.issue{grid-template-columns:1fr;gap:6px}.brandmark{width:27px;height:27px}.brand{gap:8px}.brand b{font-size:11px}.topbar .actions button{font-size:12px}.hero-meta{font-size:13px;gap:7px 16px}.conclusion{padding:24px}.conclusion h3{font-size:1.15rem}footer{flex-direction:column}}
+@media print{.topbar,.sidebar,.drawer-shade,.filters,.table-tools,.tooltip,.screen-only{display:none!important}main{margin:0;padding:0}.section{padding-top:20px;break-inside:avoid}.table-wrap{max-height:none;overflow:visible}.data-table{min-width:0;font-size:10px}.data-table th{position:static}.kpi-grid{grid-template-columns:repeat(3,1fr)}.chart-grid,.two{grid-template-columns:1fr 1fr}.panel,.content-card{break-inside:avoid}.conclusion{background:#fff;color:#111;border:1px solid #111}.conclusion p{color:#333}a{color:#111}.source-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(forced-colors:active){.mark rect,.mark circle{forced-color-adjust:auto;fill:CanvasText}.sidebar nav a[aria-current]{border:2px solid LinkText}.conclusion{border:2px solid CanvasText}.swatch{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar">
+<div class="actions"><button class="menubtn" id="menuToggle" aria-controls="side" aria-expanded="false" aria-label="메뉴 열기">☰</button><a class="brand" href="#overview"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>SEMICONDUCTOR</b><br><small>INDUSTRY DASHBOARD</small></span></a></div>
+<nav class="topnav" aria-label="주요 메뉴"><a href="#market">시장 동향</a><a href="#data">데이터 탐색</a><a href="#sources">출처</a></nav>
+<div class="actions"><button class="print" id="printBtn">인쇄</button><button class="primary" id="htmlBtn">HTML 저장</button></div>
+</header>
+<div class="drawer-shade" id="shade" aria-hidden="true"></div>
+<aside class="sidebar" id="side" aria-label="대시보드 탐색">
+<p class="side-label">INDUSTRY INSIGHTS</p>
+<nav id="sideNav" aria-label="콘텐츠 메뉴">
+<a href="#overview" aria-current="location"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>산업 개요</a><a href="#kpis"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>핵심 지표</a><a href="#market"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18 9 12l4 3 8-10M15 5h6v6"/></svg>시장 동향</a><a href="#data"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M9 4v16"/></svg>정량 데이터 분석</a><a href="#issues"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 18H2Z"/><path d="M12 9v5m0 3v1"/></svg>주요 산업 이슈</a><a href="#analysis"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zm4 5h8m-8 4h8m-8 4h5"/></svg>종합 분석</a><a href="#sources"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15 15 9M8 17l-2 2a4 4 0 0 1-6-6l4-4m12-2 2-2a4 4 0 0 1 6 6l-4 4" transform="translate(1 0) scale(.9)"/></svg>참고 자료 및 출처</a>
+</nav>
+<div class="side-foot"><strong>자료 기준 2026.11.17</strong>보고서 작성 2026.11.19<br>입력 자료 기준 분석</div>
+</aside>
+<main id="main" tabindex="-1">
+<section class="hero" id="overview" aria-labelledby="pageTitle">
+<p class="eyebrow">2026 SEMICONDUCTOR INDUSTRY</p>
+<h1 id="pageTitle">반도체 산업의 흐름을,<br>데이터로 한눈에.</h1>
+<p>세계·한국 반도체 시장, 주요 기업의 사업 변화, 국내 산업의 검토 과제를 세 자료의 교차분석으로 살펴봅니다.</p>
+<div class="hero-meta"><span>자료 기준일 <b>2026.11.17</b></span><span>보고서 작성일 <b>2026.11.19</b></span><span>입력 자료 <b>보고서 · 발표자료 · 정량 데이터</b></span></div>
+</section>
+<div class="notice"><strong>데이터 읽기</strong>실적·전망·계산치를 구분합니다. 외부 원출처의 최신 값은 재검증하지 않았습니다. 발표 영문 단위 차이와 해석 제한은 <a href="#quality">교차 검수 결과</a>에서 확인할 수 있습니다.</div>
+<section class="section" id="kpis" aria-labelledby="kpiTitle">
+<div class="section-head"><div><h2 id="kpiTitle">핵심 지표</h2><p>기간과 집계 범위가 다른 지표를 각각 표시합니다.</p></div><span class="tag">입력 자료 기준</span></div>
+<div id="kpiGrid" class="kpi-grid"></div>
+</section>
+<section class="section" id="market" aria-labelledby="marketTitle">
+<div class="section-head"><div><h2 id="marketTitle">시장 동향</h2><p>실선·채움은 입력 실적, 점선·패턴은 역산값을 나타냅니다.</p></div><span class="small muted">단위: 억 달러 · %</span></div>
+<div class="chart-grid">
+<figure class="panel" aria-labelledby="worldTitle"><div class="panel-head"><div><h3 id="worldTitle">세계 반도체 판매액 추이</h3><p class="meta">2026년 2~3분기 · 단위: 억 달러</p></div><span class="tag dashed">역산 포함</span></div><div class="chart-frame" id="worldChart"></div><div class="legend"><span><i class="swatch"></i>입력 실적 ●</span><span><i class="swatch hatch"></i>역산 근삿값 ◇ · 점선 연결</span></div><p class="chart-detail" id="worldDetail" aria-live="polite">점을 선택하면 수치와 구분을 확인할 수 있습니다.</p><p class="meta">2분기 4,171.64는 5,177 ÷ 1.241로 역산한 입력값입니다. 연결선은 두 점의 비교이며 중간 추이를 의미하지 않습니다.</p><figcaption class="source-line">기준 2026.11.17 · 출처 <a href="#src2">[2] SIA</a> · 정량 데이터 K03·K04·D02</figcaption></figure>
+<figure class="panel" aria-labelledby="exportTitle"><div class="panel-head"><div><h3 id="exportTitle">한국 반도체 수출 비교</h3><p class="meta">2025·2026년 10월 · 단위: 억 달러</p></div><span class="tag">전년 동월 +259.4%</span></div><div class="chart-frame" id="exportChart"></div><div class="legend"><span><i class="swatch"></i>2026년 입력 실적</span><span><i class="swatch hatch"></i>2025년 역산 근삿값</span></div><p class="chart-detail" id="exportDetail" aria-live="polite">막대를 선택하면 상세 수치를 확인할 수 있습니다.</p><p class="meta">2025년 10월 157.04는 564.4 ÷ 3.594로 역산한 입력값입니다.</p><figcaption class="source-line">기준 2026.11.17 · 출처 <a href="#src3">[3] 산업통상부</a> · 정량 데이터 K06·K07·D04</figcaption></figure>
+<figure class="panel" aria-labelledby="growthTitle"><div class="panel-head"><div><h3 id="growthTitle">금액 성장률</h3><p class="meta">각기 다른 기간·비교 기준 · 단위: %</p></div></div><div class="chart-frame" id="growthChart"></div><p class="chart-detail" id="growthDetail" aria-live="polite">항목을 선택하면 비교 기간과 출처가 표시됩니다.</p><p class="meta">전년 동월·전년 동기·전분기 비교를 혼합한 순위나 평균으로 해석하지 않습니다.</p><figcaption class="source-line">기준 2026.11.17 · 출처 <a href="#src1">[1] WSTS</a> · <a href="#src2">[2] SIA</a> · <a href="#src3">[3] 산업통상부</a></figcaption></figure>
+<figure class="panel" aria-labelledby="mixTitle"><div class="panel-head"><div><h3 id="mixTitle">TSMC 공정별 웨이퍼 매출 구성</h3><p class="meta">2026년 3분기 · 분모: 웨이퍼 매출 · 단위: %</p></div></div><div class="donut-wrap"><div id="mixChart"></div><div id="mixLegend" class="donut-legend"></div></div><p class="chart-detail" id="mixDetail" aria-live="polite">구간 또는 범례를 선택하면 구성 비율을 확인할 수 있습니다.</p><p class="meta">7nm 이하 79%에 2nm 8%가 포함됩니다. 비중이 겹치지 않도록 8%, 79−8=71%, 100−79=21%로 표시했습니다. 나머지 두 비율은 시각화용 계산값입니다.</p><figcaption class="source-line">기준 2026.11.17 · 출처 <a href="#src7">[7] TSMC</a> · 정량 데이터 K12·K13 · 회사 전체 매출 비중과 구별</figcaption></figure>
+</div>
+<div class="panel" style="margin-top:20px"><div class="panel-head"><div><h3>주요 기업 실적과 사업 변화</h3><p class="meta">2026년 3분기 · 통화 및 회계 범위가 달라 매출 순위로 비교하지 않습니다.</p></div></div><div class="table-wrap" tabindex="0" aria-label="주요 기업 실적 표 가로 스크롤"><table class="companytable"><caption class="sr">기업별 입력 실적과 해석 범위</caption><thead><tr><th scope="col">기업·범위</th><th scope="col">보고서 매출</th><th scope="col">주요 동향</th><th scope="col">출처</th></tr></thead><tbody><tr><td><strong>삼성전자</strong>DS 부문</td><td>147.1조 원<br><span class="tag">실적</span></td><td>HBM4·서버 제품 판매 확대, 2nm HPC 고객 수주. HBM 단독 또는 회사 전체 매출과 구별.</td><td><a href="#src5">[5]</a></td></tr><tr><td><strong>SK하이닉스</strong>연결</td><td>104.6155조 원<br><span class="tag dashed">잠정 실적</span></td><td>HBM4·서버 제품 판매 확대. HBM4의 4분기 주력 제품화는 회사 전망. 발표자료 104.6조 원은 반올림 일치.</td><td><a href="#src6">[6]</a></td></tr><tr><td><strong>TSMC</strong>연결</td><td>467.2억 달러<br><span class="tag">실적</span></td><td>2nm 8%, 7nm 이하 79%는 웨이퍼 매출 기준. 회사 전체 매출 비중과 구별.</td><td><a href="#src7">[7]</a></td></tr></tbody></table></div></div>
+</section>
+<section class="section" id="data" aria-labelledby="dataTitle">
+<div class="section-head"><div><h2 id="dataTitle">정량 데이터 분석</h2><p>원값·발표값·분석값을 함께 확인하고 항목별 근거를 펼쳐볼 수 있습니다.</p></div><button id="csvBtn">검색 결과 CSV 저장</button></div>
+<div id="quality">
+<div class="checkgrid"><div class="check"><b>12 / 13</b><span>선정 핵심 지표 반영</span></div><div class="check"><b>2 / 3</b><span>발표 영문 B 표기 오류</span></div><div class="check"><b>1개</b><span>발표자료 누락: 제조장비 전망</span></div></div>
+<details class="notice" style="margin:0 0 20px"><summary>교차 검수 결과와 파일 버전 유의사항</summary><p>발표자료의 7,020B·5,177B는 각각 한글 금액의 10배입니다. 권장 표기는 702B·517.7B이며, 표에는 보고서의 억 달러 원값을 유지했습니다. 연간 1,655B 표기는 일치합니다.</p><p>정량 파일 유의사항에는 다른 파일명인 보고서 (1)(2)(3).md·발표자료 사본(2).pptx가 기재되어 있습니다. 이 대시보드는 이번 대화에서 입력된 보고서 (1)(2)(1)(1).md·발표자료 사본 (1).pptx를 대조했습니다. 핵심 수치는 일치하지만 원본 파일 버전의 동일성은 확인 불가입니다.</p><p>92.3%는 선정 지표 13개의 반영률입니다. 보고서 전체 반영률이나 외부 원출처의 정확성 평가가 아닙니다. 빈 값은 0으로 처리하지 않습니다.</p></details>
+</div>
+<form class="filters" id="filterForm" role="search" aria-label="데이터 검색과 필터">
+<div class="field"><label for="search">지표·기업·출처 검색</label><input id="search" type="search" placeholder="예: HBM, K03, TSMC" autocomplete="off"></div>
+<div class="field"><label for="year">대상 연도</label><select id="year"><option value="all">전체 연도</option><option value="2026">2026년</option><option value="2025">2025년</option><option value="unknown">기간 미지정·미확인</option></select></div>
+<div class="field"><label for="category">항목 구분</label><select id="category"><option value="all">전체 항목</option></select></div>
+<div class="field"><label for="kind">데이터 성격</label><select id="kind"><option value="all">전체 성격</option><option value="actual">실적·잠정 실적</option><option value="forecast">전망</option><option value="calc">계산·역산</option><option value="unknown">미확인·검수 권고</option></select></div>
+</form>
+<div class="table-tools"><p id="resultCount" class="small" role="status" aria-live="polite"></p><div class="actions"><label for="sort" class="small">정렬</label><select id="sort" style="width:auto"><option value="id:asc">ID 오름차순</option><option value="id:desc">ID 내림차순</option><option value="name:asc">지표 이름 오름차순</option><option value="name:desc">지표 이름 내림차순</option><option value="period:asc">대상 기간 오름차순</option><option value="period:desc">대상 기간 내림차순</option><option value="report:asc">보고서값 오름차순</option><option value="report:desc">보고서값 내림차순</option><option value="slide:asc">발표값 오름차순</option><option value="slide:desc">발표값 내림차순</option><option value="value:asc">분석값 오름차순</option><option value="value:desc">분석값 내림차순</option></select><button type="reset" form="filterForm" id="resetBtn">초기화</button></div></div>
+<p class="meta" id="sortNote">금액·성장률 등 단위가 다른 값의 정렬은 탐색용이며 비교 순위를 뜻하지 않습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="dataTitle" aria-describedby="sortNote"><table class="data-table"><caption>자료 기준일 2026.11.17 · 빈 원값: 확인 불가(미기재) · 분석 미적용: 해당 없음</caption><thead><tr><th scope="col" data-key="id" aria-sort="ascending"><button type="button">ID</button></th><th scope="col" data-key="name"><button type="button">지표·범위</button></th><th scope="col" data-key="period"><button type="button">대상 기간</button></th><th scope="col" data-key="report"><button type="button">보고서값</button></th><th scope="col" data-key="slide"><button type="button">발표값</button></th><th scope="col" data-key="value"><button type="button">분석값</button></th><th scope="col">성격·출처·근거</th></tr></thead><tbody id="rows"></tbody></table></div>
+<noscript><p class="notice">자바스크립트를 활성화하면 입력된 40개 항목의 검색·정렬·상세 표와 차트를 확인할 수 있습니다.</p></noscript>
+</section>
+<section class="section" id="issues" aria-labelledby="issuesTitle"><div class="section-head"><div><h2 id="issuesTitle">주요 산업 이슈</h2><p>AI 인프라 투자의 기회와 국내 생태계의 검토 과제</p></div></div>
+<div class="gridcards"><article class="content-card"><span class="tag">성장 요인</span><h3>AI 인프라에서 제조 투자로</h3><p>AI 데이터센터 투자가 고성능 연산용 칩, HBM, 서버 저장장치 및 제조장비 수요로 이어지는 흐름입니다. 제품별 수요 증가율이 없는 영역은 ‘폭증’으로 표현하지 않습니다. [A·B·1·4]</p></article><article class="content-card"><span class="tag">위험 요인</span><h3>투자·가격·공급 변화에 민감</h3><p>고객의 AI 투자, 메모리 가격과 공급능력 변화에 대한 민감도가 커질 수 있습니다. 매출 성장률을 출하량 증가나 모든 분야의 동반 성장으로 해석하지 않습니다. [A·B]</p></article><article class="content-card"><span class="tag">한국 산업 과제</span><h3>생태계와 기반시설을 함께</h3><p>시스템반도체·팹리스·소재·부품·장비 생태계 확대, 설계·파운드리·패키징 협업, 생산거점 전력·용수 확보를 함께 검토할 필요가 있습니다. [A·B]</p></article></div>
+<div class="flow" aria-label="보고서의 산업 연결 구조"><div><strong>설계·플랫폼</strong><span>고성능 연산 및 AI 인프라</span></div><div><strong>메모리·제조</strong><span>HBM · 첨단 공정 · 패키징</span></div><div><strong>장비·기반시설</strong><span>제조장비 · 전력 · 용수</span></div></div>
+</section>
+<section class="section" id="analysis" aria-labelledby="analysisTitle"><div class="section-head"><div><h2 id="analysisTitle">종합 분석</h2><p>입력 보고서의 종합 판단과 후속 검토 사항</p></div></div>
+<div class="conclusion"><p class="eyebrow" style="color:#ccc;margin:0 0 12px">KEY IMPLICATION</p><h3>HBM·서버 제품 확대의 기회와 함께,<br>반도체 생태계 전반의 경쟁력을 검토해야 합니다.</h3><p>입력 자료는 AI 관련 로직·메모리 및 제조 투자 확대 흐름을 제시합니다. 높은 매출 성장만으로 장기 수익성을 단정할 수 없으며, 매출·출하·가격·재고를 함께 확인할 필요가 있습니다. [1·4~7·A·B]</p></div>
+<div class="two" style="margin-top:20px"><article class="panel"><h3 style="margin-bottom:18px">후속 검토 항목</h3><div class="issue-list"><div class="issue"><span class="tag">수요</span><div><h3>AI 고객 투자 및 HBM 수요</h3><p>고객 투자계획, 서버 메모리 수요, 가격·재고를 함께 모니터링합니다.</p></div></div><div class="issue"><span class="tag">공급</span><div><h3>첨단 공정·패키징 공급능력</h3><p>생산능력과 매출 비중을 구별하고 전력·용수 확보 상황을 검토합니다.</p></div></div><div class="issue"><span class="tag">자료 관리</span><div><h3>지표 범위와 기준일 관리</h3><p>발표일, 대상 기간, 실적·전망 구분, 통화, 회계 범위를 함께 기록합니다.</p></div></div></div></article><article class="panel"><h3 style="margin-bottom:18px">확정 전 확인할 사항</h3><p class="small muted">파운드리 점유율은 기간·분모가 확인되지 않아 확정 비교에서 제외합니다. 402 ÷ 534.9의 조건부 역산값 75.15%는 기재값 72.5%와 2.65%p 차이가 있으나, 이를 실제 점유율 오류로 확정하지 않습니다.</p><p class="small muted">공정 수율, HBM 가격, 유리기판 전환 시점, 경영진 변동, 규제 시행일 및 향후 행사 일정은 별도 원문 확인 후 채택 여부를 결정합니다.</p><p class="small muted">작성 부서·작성자·보고 대상과 후속 담당자·완료 기한은 미기재 또는 미정입니다. 확정 실행계획으로 표시하지 않습니다.</p></article></div>
+</section>
+<section class="section" id="sources" aria-labelledby="sourcesTitle"><div class="section-head"><div><h2 id="sourcesTitle">참고 자료 및 출처</h2><p>입력 보고서에 기재된 원본 링크를 유지했습니다.</p></div><span class="tag">외부 원문 확인일: 보고서 기재 2026.11.19</span></div>
+<div class="source-files"><strong>이번 대화의 입력 파일</strong><ul><li>보고서: 반도체_산업동향_보고서_초안_2026-11-19 (1)(2)(1)(1).md</li><li>발표자료: 발표자료 사본 (1).pptx · 8장</li><li>정량 데이터: 반도체_산업_정량데이터_교차분석_수정본.xlsx · Sheet1 / 차트</li></ul><p>아래 출처명과 링크는 보고서에서 가져왔습니다. 이 페이지는 기준일 이후의 모든 사건·실적을 반영한 최신 통계가 아닙니다.</p></div>
+<div class="source-grid" id="sourceGrid"></div>
+<details class="notice"><summary>계산과 표현의 적용 원칙</summary><p>원본 보고서값과 발표값을 유지하고 검수 권고를 별도로 제시합니다. 화폐 환산은 하지 않았습니다. 기업 실적은 각 통화와 회계 범위로 표시합니다. 차트의 역산값은 정량 파일에 입력된 근삿값이며 새로운 공식 통계가 아닙니다.</p><p>TSMC 도넛 차트는 2nm 비중이 7nm 이하 비중에 포함된다는 관계를 반영한 파생 구성입니다. 조건부 참고 계산은 KPI나 확정 시장점유율에 사용하지 않습니다.</p><p>디자인 참고: <a href="https://www.krds.go.kr/" target="_blank" rel="noopener noreferrer">KRDS(새 창)</a> · 키보드 초점, 본문 바로가기, 텍스트 레이블, 표 구조 및 필터 상태 알림을 반영했습니다. 정부 공식 서비스나 접근성 인증을 뜻하지 않습니다.</p></details>
+</section>
+<footer><span>2026 반도체 산업동향 · 입력 자료 기반 대시보드</span><a href="#overview">맨 위로</a></footer>
+</main>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script id="sourceData" type="application/json">[{"id":"K01","name":"세계 반도체 시장","period":"2026년 상반기","report":7020,"slide":7020,"value":null,"unit":"억 달러","status":"실적","scope":"세계 제품 시장","source":"1","page":3,"finding":"한글 일치 · 영문 단위 불일치","note":"발표 7,020B → 권장 702B. 1 billion USD=10억 달러.","category":"핵심 정량지표"},{"id":"K02","name":"세계 시장 전년 동기 성장률","period":"2026년 상반기","report":102,"slide":102,"value":null,"unit":"%","status":"실적","scope":"금액 성장률","source":"1","page":3,"finding":"일치","note":"출하량 또는 수요 증가율로 해석하지 않음.","category":"핵심 정량지표"},{"id":"K03","name":"세계 반도체 판매액","period":"2026년 3분기","report":5177,"slide":5177,"value":null,"unit":"억 달러","status":"실적","scope":"세계 제품 판매","source":"2","page":3,"finding":"한글 일치 · 영문 단위 불일치","note":"발표 5,177B → 권장 517.7B.","category":"핵심 정량지표"},{"id":"K04","name":"세계 판매액 전분기 성장률","period":"2026년 3분기","report":24.1,"slide":24.1,"value":null,"unit":"%","status":"실적","scope":"금액 성장률","source":"2","page":3,"finding":"일치","note":"전년 동기가 아닌 전분기 대비. 출하량 증가율과 구별.","category":"핵심 정량지표"},{"id":"K05","name":"세계 반도체 연간 시장 계산치","period":"2026년 연간","report":16550,"slide":16550,"value":null,"unit":"억 달러","status":"계산치","scope":"세계 제품 시장","source":"1","page":3,"finding":"일치 · 산출 배경 보완","note":"기존 봄 전망 가정에 2분기 실적 반영. 연간 확정 실적 또는 새로운 시나리오 전망이 아님. 영문 1,655B는 일치.","category":"핵심 정량지표"},{"id":"K06","name":"한국 반도체 수출액","period":"2026년 10월","report":564.4,"slide":564.4,"value":null,"unit":"억 달러","status":"월간 실적","scope":"한국 반도체 수출","source":"3","page":4,"finding":"단위 통일 시 일치","note":"보고서 원문: 564억 4,000만 달러.","category":"핵심 정량지표"},{"id":"K07","name":"한국 반도체 수출 전년 동월 성장률","period":"2026년 10월","report":259.4,"slide":259.4,"value":null,"unit":"%","status":"실적","scope":"한국 반도체 수출액","source":"3","page":4,"finding":"일치","note":"금액 기준의 전년 동월 대비 성장률.","category":"핵심 정량지표"},{"id":"K08","name":"반도체 제조장비 판매액 전망","period":"2026년 연간","report":1659,"slide":null,"value":null,"unit":"억 달러","status":"SEMI 중간 전망","scope":"세계 제조장비","source":"4","page":null,"finding":"발표자료 누락","note":"공란은 미기재이며 0이 아님. 세계 제품 시장 및 한국 수출액과 합산 불가.","category":"핵심 정량지표"},{"id":"K09","name":"삼성전자 DS 부문 매출","period":"2026년 3분기","report":147.1,"slide":147.1,"value":null,"unit":"조 원","status":"실적","scope":"DS 부문","source":"5","page":6,"finding":"일치","note":"HBM 단독 매출 또는 삼성전자 전체 연결 매출이 아님.","category":"핵심 정량지표"},{"id":"K10","name":"SK하이닉스 연결 매출","period":"2026년 3분기","report":104.6155,"slide":104.6,"value":null,"unit":"조 원","status":"잠정 실적","scope":"연결","source":"6","page":6,"finding":"반올림 일치","note":"소수점 첫째 자리 반올림 일치. 차이 155억 원은 수치 오류로 분류하지 않음.","category":"핵심 정량지표"},{"id":"K11","name":"TSMC 연결 매출","period":"2026년 3분기","report":467.2,"slide":467.2,"value":null,"unit":"억 달러","status":"실적","scope":"연결","source":"7","page":6,"finding":"일치","note":"기업 간 통화·회계 범위가 달라 단순 매출 순위 산출 불가.","category":"핵심 정량지표"},{"id":"K12","name":"TSMC 7nm 이하 공정 웨이퍼 매출 비중","period":"2026년 3분기","report":79,"slide":79,"value":null,"unit":"%","status":"실적","scope":"분모: 웨이퍼 매출","source":"7","page":6,"finding":"수치 일치 · 분모 보완","note":"회사 전체 연결 매출 비중과 구별. 2nm 비중 8%를 포함.","category":"핵심 정량지표"},{"id":"K13","name":"TSMC 2nm 공정 웨이퍼 매출 비중","period":"2026년 3분기","report":8,"slide":8,"value":null,"unit":"%","status":"실적","scope":"분모: 웨이퍼 매출","source":"7","page":6,"finding":"수치 일치 · 분모 보완","note":"회사 전체 연결 매출 비중과 구별.","category":"핵심 정량지표"},{"category":"교차분석 평가","id":"A01","name":"핵심 지표 반영률","period":"기간 미지정","value":92.3,"unit":"%","status":"입력 자료 간 평가 계산","source":"X","formula":"12 / 13 * 100","note":"선정 핵심 지표 13개 중 12개. 보고서 전체 반영률이 아님.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"교차분석 평가","id":"A02","name":"핵심 지표 누락률","period":"기간 미지정","value":7.7,"unit":"%","status":"입력 자료 간 평가 계산","source":"X","formula":"1 / 13 * 100","note":"누락 항목: 제조장비 전망.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"교차분석 평가","id":"A03","name":"한글 수치 일치율","period":"기간 미지정","value":91.7,"unit":"%","status":"입력 자료 간 평가 계산","source":"X","formula":"11 / 12 * 100","note":"단위 통일 후 반올림 차이 없이 일치.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"교차분석 평가","id":"A04","name":"한글 수치 반올림 허용 일치율","period":"기간 미지정","value":100,"unit":"%","status":"입력 자료 간 평가 계산","source":"X","formula":"12 / 12 * 100","note":"영문 단위 오류와 설명 누락은 포함하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"교차분석 평가","id":"A05","name":"중복 단위 표기 고려 수치 일관성","period":"기간 미지정","value":83.3,"unit":"%","status":"입력 자료 간 평가 계산","source":"X","formula":"10 / 12 * 100","note":"B 표기 충돌 없는 지표. 전체 검수 통과율이 아님.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"교차분석 평가","id":"A06","name":"성장률 수치 일치율","period":"기간 미지정","value":100,"unit":"%","status":"입력 자료 간 평가 계산","source":"X","formula":"3 / 3 * 100","note":"반영된 성장률 3개 기준.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"교차분석 평가","id":"A07","name":"영문 B 단위 표기 오류율","period":"기간 미지정","value":66.7,"unit":"%","status":"입력 자료 간 평가 계산","source":"X","formula":"2 / 3 * 100","note":"B 표기 3곳 중 오류 2곳.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"파생 계산","id":"D01","name":"2025년 상반기 세계 시장 역산","period":"2025년 상반기","value":3475.25,"unit":"억 달러","status":"근삿값","source":"1","formula":"7020 / (1 + 1.02)","note":"공식 실적 추가 확인값이 아님. 입력 금액·성장률의 반올림 영향 포함.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"파생 계산","id":"D02","name":"2026년 2분기 세계 판매액 역산","period":"2026년 2분기","value":4171.64,"unit":"억 달러","status":"근삿값","source":"2","formula":"5177 / (1 + 0.241)","note":"공식 실적 추가 확인값이 아님. 입력 금액·성장률의 반올림 영향 포함.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"파생 계산","id":"D03","name":"2026년 3분기 판매액 증가분","period":"2026년 3분기","value":1005.36,"unit":"억 달러","status":"근삿값","source":"2","formula":"5177 - 5177 / (1 + 0.241)","note":"공식 실적 추가 확인값이 아님. 입력 금액·성장률의 반올림 영향 포함.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"파생 계산","id":"D04","name":"2025년 10월 한국 반도체 수출 역산","period":"2025년 10월","value":157.04,"unit":"억 달러","status":"근삿값","source":"3","formula":"564.4 / (1 + 2.594)","note":"공식 실적 추가 확인값이 아님. 입력 금액·성장률의 반올림 영향 포함.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"조건부 참고 계산","id":"C01","name":"2026년 1~9월 세계 시장 합산","period":"2026년 1~9월","value":12197,"unit":"억 달러","status":"조건부 계산값","source":"X","formula":"7020 + 5177","note":"WSTS 상반기와 SIA 3분기의 집계 범위가 같다는 전제. 두 파일만으로 확정 불가.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"조건부 참고 계산","id":"C02","name":"연간 계산치 기준 4분기 잔여액","period":"2026년 4분기","value":4353,"unit":"억 달러","status":"조건부 계산값","source":"X","formula":"16550 - 12197","note":"C01의 집계 범위 동일 전제에 종속. 공식 4분기 전망 또는 달성 목표가 아님.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"조건부 참고 계산","id":"C03","name":"참고자료 파운드리 점유율 역산","period":"기간 미확인","value":75.15,"unit":"%","status":"조건부 계산값","source":"X","formula":"402 / 534.9 * 100","note":"TSMC 약 402억 달러 / 상위 10개사 534.9억 달러. 동일 기간·집계 범위가 전제이며 확정 점유율이 아님.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"조건부 참고 계산","id":"C04","name":"참고자료 기재 점유율과의 차이","period":"기간 미확인","value":2.65,"unit":"%p","status":"조건부 계산값","source":"X","formula":"402 / 534.9 * 100 - 72.5","note":"반올림 전 C03 계산값을 사용. 기재 점유율 72.5%와 비교 가능성 미확인.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"단위·반올림 차이","id":"E01","name":"상반기 세계 시장 B 표기 상대 과대표시율","period":"2026년 상반기","value":900,"unit":"%","status":"비교 계산값","source":"X","formula":"(7020 / 702 - 1) * 100","note":"보고서 금액 대비 발표 영문 표기 차이. 외부 실제 금액 검증을 뜻하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"단위·반올림 차이","id":"E02","name":"3분기 세계 판매액 B 표기 상대 과대표시율","period":"2026년 3분기","value":900,"unit":"%","status":"비교 계산값","source":"X","formula":"(5177 / 517.7 - 1) * 100","note":"보고서 금액 대비 발표 영문 표기 차이. 외부 실제 금액 검증을 뜻하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"단위·반올림 차이","id":"E03","name":"SK하이닉스 매출 반올림 절대 차이","period":"2026년 3분기","value":155,"unit":"억 원","status":"비교 계산값","source":"X","formula":"(104.6155 - 104.6) * 10000","note":"반올림 차이는 수치 오류로 분류하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"단위·반올림 차이","id":"E04","name":"SK하이닉스 매출 반올림 상대 차이","period":"2026년 3분기","value":0.0148,"unit":"%","status":"비교 계산값","source":"X","formula":"(104.6155 - 104.6) / 104.6155 * 100","note":"반올림 차이는 수치 오류로 분류하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"미확인 참고 입력","id":"R01","name":"참고자료 상위 10개 파운드리 합산 매출","period":"기간 미확인","value":null,"unit":"억 달러","status":"미확인 참고 수치","source":"B","formula":"","note":"기간·분모·집계 범위 확인 필요. 확정 비교표와 분리.","report":534.9,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"미확인 참고 입력","id":"R02","name":"참고자료 TSMC 매출","period":"기간 미확인","value":null,"unit":"억 달러","status":"미확인 참고 수치","source":"B","formula":"","note":"원문 약 402억 달러. K11의 대체값이 아님.","report":402,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"미확인 참고 입력","id":"R03","name":"참고자료 기재 파운드리 점유율","period":"기간 미확인","value":null,"unit":"%","status":"미확인 참고 수치","source":"B","formula":"","note":"기간·분모·집계 범위 확인 필요. 확정 비교표와 분리.","report":72.5,"slide":null,"scope":"입력 자료 간 분석","finding":"입력 수치 기준"},{"category":"해석 제한 검수","id":"Q01","name":"수요 확대 표현의 근거 범위","period":"입력 자료 기준 범위","value":null,"unit":"","status":"표현 수정 권고","source":"X","formula":"","note":"제품별 수요 증가율·출하량 근거 없이 폭증으로 단정하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"검수 권고 반영 · 발표 원본 미수정","page":2,"original":"서버 저장장치 수요 폭증","recommended":"서버 저장장치 수요 확대"},{"category":"해석 제한 검수","id":"Q02","name":"첨단 공정 범위","period":"입력 자료 기준 범위","value":null,"unit":"","status":"표현 수정 권고","source":"X","formula":"","note":"보고서에서 2nm보다 작은 공정의 실적·상용화를 확인하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"검수 권고 반영 · 발표 원본 미수정","page":5,"original":"2nm 이하 첨단 제조공정","recommended":"2nm 첨단 제조공정"},{"category":"해석 제한 검수","id":"Q03","name":"HBM4 주력 제품화 전망 시점","period":"2026년 4분기 전망","value":null,"unit":"","status":"표현 수정 권고","source":"X","formula":"","note":"2026년 4분기 회사 전망이며 달성된 실적과 구별.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"검수 권고 반영 · 발표 원본 미수정","page":6,"original":"HBM4 주력 제품화","recommended":"HBM4의 4분기 주력 제품화 전망"},{"category":"해석 제한 검수","id":"Q04","name":"서버 제품 판매와 매출 구성비 구분","period":"입력 자료 기준 범위","value":null,"unit":"","status":"표현 수정 권고","source":"X","formula":"","note":"판매 확대만으로 매출 구성비 상승을 단정하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"검수 권고 반영 · 발표 원본 미수정","page":6,"original":"서버 메모리 비중 확대","recommended":"서버 제품 판매 확대"},{"category":"해석 제한 검수","id":"Q05","name":"첨단 공정 경쟁력 표현의 근거 범위","period":"입력 자료 기준 범위","value":null,"unit":"","status":"표현 수정 권고","source":"X","formula":"","note":"경쟁사 대비 점유율·기간 비교 근거가 부족함. K12를 중복 집계하지 않음.","report":null,"slide":null,"scope":"입력 자료 간 분석","finding":"검수 권고 반영 · 발표 원본 미수정","page":6,"original":"첨단 공정 지배력 유지","recommended":"7nm 이하 공정의 웨이퍼 매출 비중 79%"}]</script>
+<script>
+
+'use strict';
+const DATA=JSON.parse(document.getElementById('sourceData').textContent);
+const SOURCES={
+"1":{name:"WSTS",title:"2026년 상반기 통계 및 2분기 실적 반영 계산치",url:"https://www.wsts.org/76/Global-Semiconductor-Market-records-exceptional-growth-in-Q2-2026",note:"K01·K02·K05 · 세계 제품 시장"},
+"2":{name:"SIA",title:"2026년 3분기 세계 반도체 판매액",url:"https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/",note:"2026.11.03 · K03·K04"},
+"3":{name:"산업통상부",title:"2026년 10월 수출 동향",url:"https://english.motir.go.kr/eng/article/EATCLdfa319ada/2773/view",note:"2026.11.02 · K06·K07"},
+"4":{name:"SEMI",title:"2026년 중간 반도체 제조장비 전망",url:"https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-forecast-to-reach-a-record-229-billion-dollars-in-2028-semi-reports",note:"2026.07.14 · K08 · 전망"},
+"5":{name:"삼성전자",title:"2026년 3분기 실적",url:"https://news.samsungsemiconductor.com/global/samsung-electronics-announces-third-quarter-2026-results/",note:"2026.10.29 · K09 · DS 부문"},
+"6":{name:"SK하이닉스",title:"2026년 3분기 실적",url:"https://news.skhynix.com/en/q3-2026-business-results/",note:"2026.10.28 · K10 · 잠정 연결 실적"},
+"7":{name:"TSMC",title:"2026년 3분기 실적, 1쪽",url:"https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-10/cb1c588cc3b2009f97afa57a6d7c146ae1e27808/3Q26%20EarningsRelease_WoG.pdf",note:"2026.10.15 · K11~K13 · 연결 / 웨이퍼 매출"},
+"A":{name:"입력 조사 보고서",title:"semiconductor_research_2026-11-17(1).md",url:null,note:"입력 보고서의 참고자료 [A]. 원본 링크는 확인 불가."},
+"B":{name:"제미나이 자료조사",title:"제1~8절 및 참고 자료",url:"https://docs.google.com/document/d/1zgcCR7j16y_1pGeJ34WHdW7ZsPDiHTMXaCbfSsjn4Pg",note:"입력 보고서의 참고자료 [B]"},
+"X":{name:"정량 데이터 교차분석",title:"반도체_산업_정량데이터_교차분석_수정본.xlsx",url:null,note:"입력 수치 기반 평가·계산·검수 권고. 외부 원출처 미재검증."}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:4});
+const byId=id=>DATA.find(d=>d.id===id);
+const getVal=id=>{const d=byId(id);return d.report??d.value};
+const statusClass=s=>/전망|근삿값|조건부|계산|잠정/.test(s)?'dashed':'';
+let downloadSource='';
+const sourceLabel=d=>'['+d.source+'] '+(SOURCES[d.source]?.name||'입력 자료');
+function kindOf(d){if(/실적/.test(d.status))return 'actual';if(/전망/.test(d.status))return 'forecast';if(/계산|근삿값/.test(d.status))return 'calc';return 'unknown';}
+let orderKey='id',orderDir='asc',filtered=[];
+function queryRows(){
+ const q=$('search').value.trim().toLocaleLowerCase('ko-KR'),yr=$('year').value,cat=$('category').value,kind=$('kind').value;
+ const rows=DATA.filter(d=>{
+  const y=(d.period.match(/20\d{2}/)||[])[0]||'unknown';
+  return (yr==='all'||yr===y)&&(cat==='all'||cat===d.category)&&(kind==='all'||kind===kindOf(d))&&(!q||[...Object.values(d),sourceLabel(d)].join(' ').toLocaleLowerCase('ko-KR').includes(q));
+ });
+ const dir=orderDir==='asc'?1:-1;
+ rows.sort((a,b)=>{
+  const av=a[orderKey],bv=b[orderKey];
+  if(av==null&&bv==null)return a.id.localeCompare(b.id);
+  if(av==null)return 1;if(bv==null)return -1;
+  if(typeof av==='number'&&typeof bv==='number')return (av-bv)*dir;
+  return String(av).localeCompare(String(bv),'ko',{numeric:true})*dir;
+ });
+ return rows;
+}
+function numericCell(value,unit,missing){return value==null?'<span class="rowmeta">'+missing+'</span>':fmt(value)+'<span class="rowmeta"> '+esc(unit)+'</span>';}
+function renderRows(){
+ filtered=queryRows();
+ $('rows').innerHTML=filtered.length?filtered.map(d=>'<tr><td><b>'+d.id+'</b><br><span class="rowmeta">'+esc(d.category)+'</span></td><td><span class="rowname">'+esc(d.name)+'</span><span class="rowmeta">'+esc(d.scope)+'</span></td><td>'+esc(d.period)+'</td><td class="numeric">'+numericCell(d.report,d.unit,d.id[0]==='K'?'확인 불가':'해당 없음')+'</td><td class="numeric">'+numericCell(d.slide,d.unit,d.id[0]==='K'?'확인 불가 (미기재)':'해당 없음')+'</td><td class="numeric">'+numericCell(d.value,d.unit,'해당 없음')+'</td><td><span class="tag '+statusClass(d.status)+'">'+esc(d.status)+'</span><br><a href="#src'+d.source+'">'+esc(sourceLabel(d))+'</a>'+(d.page?' · 발표 '+d.page+'장':'')+'<details><summary>검수 결과·계산 근거</summary><p><b>'+esc(d.finding)+'</b><br>'+esc(d.note)+'</p>'+(d.formula?'<p class="formula">'+esc(d.formula)+'</p>':'')+(d.original?'<p>발표 원문: '+esc(d.original)+'<br>권장 표현: '+esc(d.recommended)+'</p>':'')+'<p>자료 기준일 2026.11.17 · 외부 원출처 미재검증</p></details></td></tr>').join(''):'<tr><td colspan="7" style="padding:35px;text-align:center">검색 결과가 없습니다. 검색어나 필터를 변경하세요.</td></tr>';
+ $('resultCount').textContent='전체 '+DATA.length+'개 중 '+filtered.length+'개 표시';
+ document.querySelectorAll('th[data-key]').forEach(th=>{th.removeAttribute('aria-sort');if(th.dataset.key===orderKey)th.setAttribute('aria-sort',orderDir==='asc'?'ascending':'descending')});
+}
+function renderKPIs(){
+ const conf=[
+ ['K01','세계 반도체 시장','2026년 상반기','전년 동기 +102%'],
+ ['K03','세계 반도체 판매액','2026년 3분기','전분기 +24.1%'],
+ ['K06','한국 반도체 수출액','2026년 10월','전년 동월 +259.4%'],
+ ['K05','세계 연간 시장 계산치','2026년 연간','2분기 실적 반영 계산치'],
+ ['K08','제조장비 판매액 전망','2026년 연간','SEMI 중간 전망'],
+ ['K09','삼성전자 DS 부문 매출','2026년 3분기','DS 부문 기준']
+ ];
+ $('kpiGrid').innerHTML=conf.map(([id,label,p,delta])=>{
+  const d=byId(id);
+  return '<article class="kpi"><span class="tag '+statusClass(d.status)+'">'+esc(d.status)+'</span><p class="label">'+label+'</p><p class="number">'+fmt(d.report)+'<span class="unit">'+d.unit+'</span></p><p class="delta">'+delta+'</p><p class="sub">'+p+'</p><a href="#src'+d.source+'">'+esc(sourceLabel(d))+'</a></article>';
+ }).join('');
+}
+function renderSources(){
+ $('sourceGrid').innerHTML=Object.entries(SOURCES).map(([key,s])=>'<article class="source-item" id="src'+key+'">'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">['+key+'] '+esc(s.name)+'<span class="sr"> 새 창</span></a>':'<strong class="small">['+key+'] '+esc(s.name)+'</strong>')+'<p>'+esc(s.title)+'</p><p>'+esc(s.note)+'</p></article>').join('');
+}
+const NS='http://www.w3.org/2000/svg';
+function svgNode(tag,attrs={},text){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
+function put(parent,tag,attrs,text){const n=svgNode(tag,attrs,text);parent.append(n);return n}
+function makeSVG(id,title,desc){
+ const box=$(id),w=Math.max(220,Math.round(box.getBoundingClientRect().width||450)),h=250;
+ box.replaceChildren();
+ const svg=put(box,'svg',{viewBox:'0 0 '+w+' '+h,role:'group','aria-label':title});
+ put(svg,'title',{},title);put(svg,'desc',{},desc);
+ return {svg,w,h};
+}
+function chartMark(svg,attrs,label,target){
+ const g=put(svg,'g',Object.assign({class:'mark',tabindex:'0',role:'button','aria-label':label,'data-tooltip':label,'data-target':target},attrs));
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$(target).textContent=label}});
+ g.addEventListener('click',()=>{$(target).textContent=label});
+ return g;
+}
+function yGrid(svg,w,plot,max,ticks,unit){
+ ticks.forEach(t=>{const y=plot.y+plot.h*(1-t/max);put(svg,'line',{x1:plot.x,y1:y,x2:w-15,y2:y,stroke:'#e5e5e5'});put(svg,'text',{x:plot.x-8,y:y+4,'text-anchor':'end'},fmt(t))});
+ put(svg,'text',{x:plot.x,y:14},unit);
+}
+function drawWorld(){
+ const {svg,w}=makeSVG('worldChart','세계 반도체 판매액 추이','2026년 2분기 역산 4,171.64억 달러, 3분기 실적 5,177억 달러. 점선은 역산값을 포함한 두 점의 연결입니다.');
+ const p={x:56,y:30,h:172},max=6000; yGrid(svg,w,p,max,[0,2000,4000,6000],'억 달러');
+ const vals=[getVal('D02'),getVal('K03')],xs=[p.x+35,w-45],ys=vals.map(v=>p.y+p.h*(1-v/max));
+ put(svg,'line',{x1:xs[0],y1:ys[0],x2:xs[1],y2:ys[1],stroke:'#111','stroke-width':2,'stroke-dasharray':'6 5'});
+ vals.forEach((v,i)=>{
+  const label='2026년 '+(i+2)+'분기 · '+fmt(v)+'억 달러 · '+(i?'입력 실적 K03':'역산 근삿값 D02')+' · 출처 [2] SIA';
+  const g=chartMark(svg,{},label,'worldDetail');
+  put(g,'circle',{cx:xs[i],cy:ys[i],r:22,class:'hit'});
+  if(i)put(g,'circle',{cx:xs[i],cy:ys[i],r:6,fill:'#111'});
+  else put(g,'path',{d:'M '+xs[i]+' '+(ys[i]-8)+' l 8 8 -8 8 -8 -8 Z',fill:'#fff',stroke:'#111','stroke-width':2});
+  put(g,'circle',{cx:xs[i],cy:ys[i],r:19,class:'focus-ring',fill:'none'});
+  put(svg,'text',{x:xs[i],y:ys[i]-19,'text-anchor':'middle',style:'font-weight:600;fill:#111'},fmt(v));
+  put(svg,'text',{x:xs[i],y:224,'text-anchor':'middle'},(i+2)+'분기'+(i?'':' (역산)'));
+ });
+}
+function pattern(svg,id){
+ const defs=put(svg,'defs');const pat=put(defs,'pattern',{id,width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+ put(pat,'rect',{width:6,height:6,fill:'#fff'});put(pat,'line',{x1:0,y1:0,x2:0,y2:6,stroke:'#777','stroke-width':2});
+}
+function drawExports(){
+ const {svg,w}=makeSVG('exportChart','한국 반도체 수출 비교','2025년 10월 역산 157.04억 달러. 2026년 10월 실적 564.4억 달러.');
+ const p={x:50,y:30,h:172},max=600; yGrid(svg,w,p,max,[0,200,400,600],'억 달러');pattern(svg,'exportHatch');
+ const vals=[getVal('D04'),getVal('K06')],xs=[p.x+(w-p.x-15)*.25,p.x+(w-p.x-15)*.75],bw=Math.min(64,(w-p.x-15)*.28);
+ vals.forEach((v,i)=>{
+  const y=p.y+p.h*(1-v/max),label=(i?'2026':'2025')+'년 10월 · '+fmt(v)+'억 달러 · '+(i?'입력 실적 K06':'역산 근삿값 D04')+' · 출처 [3] 산업통상부';
+  const g=chartMark(svg,{},label,'exportDetail');
+  put(g,'rect',{x:xs[i]-bw/2-5,y:p.y,width:bw+10,height:p.h+5,class:'hit'});
+  put(g,'rect',{x:xs[i]-bw/2,y,width:bw,height:p.y+p.h-y,fill:i?'#111':'url(#exportHatch)',stroke:i?'none':'#777'});
+  put(g,'rect',{x:xs[i]-bw/2-4,y:y-4,width:bw+8,height:p.y+p.h-y+8,rx:2,class:'focus-ring',fill:'none'});
+  put(svg,'text',{x:xs[i],y:y-10,'text-anchor':'middle',style:'font-weight:600;fill:#111'},fmt(v));
+  put(svg,'text',{x:xs[i],y:224,'text-anchor':'middle'},(i?'2026':'2025')+'년 10월');
+ });
+}
+function drawGrowth(){
+ const {svg,w}=makeSVG('growthChart','금액 성장률 비교','한국 수출 전년 동월 259.4%, 세계 상반기 전년 동기 102%, 세계 3분기 전분기 24.1%. 비교 기준이 다릅니다.');
+ const left=Math.min(128,w*.43),right=w-38,pw=right-left,max=300;
+ [0,100,200,300].forEach(t=>{const x=left+pw*t/max;put(svg,'line',{x1:x,x2:x,y1:24,y2:207,stroke:'#e5e5e5'});put(svg,'text',{x,y:232,'text-anchor':'middle'},t+'%')});
+ [['한국 수출','전년 동월','K07'],['세계 상반기','전년 동기','K02'],['세계 3분기','전분기','K04']].forEach(([name,base,id],i)=>{
+  const d=byId(id),y=32+i*62,v=d.report,bw=pw*v/max,label=name+' · '+d.period+' · '+base+' +'+v+'% · '+sourceLabel(d);
+  put(svg,'text',{x:left-12,y:y+12,'text-anchor':'end'},name);
+  put(svg,'text',{x:left-12,y:y+29,'text-anchor':'end',style:'font-size:11px'},'('+base+')');
+  const g=chartMark(svg,{},label,'growthDetail');
+  put(g,'rect',{x:left-3,y:y-4,width:pw+8,height:48,class:'hit'});
+  put(g,'rect',{x:left,y,width:bw,height:27,fill:'#111'});
+  put(g,'rect',{x:left-3,y:y-3,width:bw+6,height:33,class:'focus-ring',fill:'none'});
+  put(svg,'text',{x:left+bw+6,y:y+19,style:'font-weight:600;fill:#111'},fmt(v));
+ });
+}
+function drawMix(){
+ const box=$('mixChart');box.replaceChildren();const svg=put(box,'svg',{viewBox:'0 0 180 180',role:'group','aria-label':'TSMC 웨이퍼 매출 구성: 2nm 8%, 7nm 이하 중 2nm 제외 71%, 7nm 초과 21%'});
+ const values=[getVal('K13'),getVal('K12')-getVal('K13'),100-getVal('K12')],labels=['2nm','7nm 이하 중 2nm 제외','7nm 초과'],fills=['#111','#777','#ddd'],circ=2*Math.PI*65;let offset=0;
+ put(svg,'circle',{cx:90,cy:90,r:65,fill:'none',stroke:'#eee','stroke-width':24});
+ values.forEach((v,i)=>{
+  const label=labels[i]+' · '+v+'% · '+(i?'구성 계산값':'입력 실적 K13')+' · 분모: 웨이퍼 매출 · 출처 [7] TSMC';
+  const g=chartMark(svg,{},label,'mixDetail');
+  const c=put(g,'circle',{cx:90,cy:90,r:65,fill:'none',stroke:fills[i],'stroke-width':24,'stroke-dasharray':(circ*v/100-2)+' '+(circ-circ*v/100+2),'stroke-dashoffset':-offset,transform:'rotate(-90 90 90)'});
+  c.style.pointerEvents='stroke';offset+=circ*v/100;
+  put(g,'circle',{cx:90,cy:90,r:81,fill:'none',class:'focus-ring'});
+ });
+ put(svg,'text',{x:90,y:87,'text-anchor':'middle',fill:'#111',style:'font-size:26px;font-weight:650'},fmt(getVal('K12'))+'%');
+ put(svg,'text',{x:90,y:109,'text-anchor':'middle',fill:'#595959',style:'font-size:12px'},'7nm 이하');
+ $('mixLegend').innerHTML=values.map((v,i)=>'<button type="button" data-mix="'+i+'"><span>'+esc(labels[i])+'</span><b>'+v+'%</b></button>').join('');
+ $('mixLegend').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{$('mixDetail').textContent=labels[i]+' '+values[i]+'% · '+(i?'계산값':'입력 실적')+' · 웨이퍼 매출 기준'}));
+}
+function drawAll(){drawWorld();drawExports();drawGrowth();drawMix();}
+function download(name,text,mime){
+ try{const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ catch(e){alert('이 화면에서 저장을 지원하지 않습니다. 제공된 index.html 파일 링크를 이용해 주세요.')}
+}
+function exportCSV(){
+ const heads=['ID','구분','지표','대상기간','보고서값','발표값','분석값','단위','성격','범위','출처','슬라이드','기준일','계산식','검수결과','유의사항','발표원문','권장표현'];
+ const rows=filtered.map(d=>[d.id,d.category,d.name,d.period,d.report??'',d.slide??'',d.value??'',d.unit,d.status,d.scope,sourceLabel(d),d.page??'','2026-11-17',d.formula??'',d.finding,d.note,d.original??'',d.recommended??'']);
+ const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ download('semiconductor_filtered.csv','\uFEFF'+[heads,...rows].map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function navOpen(open,focusReturn=false){
+ $('side').classList.toggle('open',open);$('shade').classList.toggle('open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');if(focusReturn)$('menuToggle').focus();
+}
+function tipShow(el){
+ const tip=$('tooltip');tip.textContent=el.dataset.tooltip;tip.hidden=false;el.setAttribute('aria-describedby','tooltip');const r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-10)+'px';
+}
+function tipHide(){const t=$('tooltip');t.hidden=true;document.querySelectorAll('[data-tooltip][aria-describedby="tooltip"]').forEach(x=>x.removeAttribute('aria-describedby'))}
+document.addEventListener('DOMContentLoaded',()=>{
+ downloadSource='<!doctype html>\n'+document.documentElement.outerHTML;
+ renderKPIs();renderSources();
+ [...new Set(DATA.map(d=>d.category))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;$('category').append(o)});
+ $('category').value='핵심 정량지표';renderRows();drawAll();
+ $('filterForm').addEventListener('submit',e=>e.preventDefault());
+ ['search','year','category','kind'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderRows));
+ $('filterForm').addEventListener('reset',()=>{orderKey='id';orderDir='asc';$('sort').value='id:asc';setTimeout(renderRows,0)});
+ $('sort').addEventListener('change',()=>{[orderKey,orderDir]=$('sort').value.split(':');renderRows()});
+ document.querySelectorAll('th[data-key] button').forEach(b=>b.addEventListener('click',()=>{const key=b.parentElement.dataset.key;orderDir=orderKey===key&&orderDir==='asc'?'desc':'asc';orderKey=key;$('sort').value=key+':'+orderDir;renderRows()}));
+ $('csvBtn').addEventListener('click',exportCSV);$('printBtn').addEventListener('click',()=>window.print());
+ $('htmlBtn').addEventListener('click',()=>download('index.html',downloadSource,'text/html;charset=utf-8'));
+ $('menuToggle').addEventListener('click',()=>navOpen($('menuToggle').getAttribute('aria-expanded')!=='true'));
+ $('shade').addEventListener('click',()=>navOpen(false,true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){tipHide();if($('side').classList.contains('open'))navOpen(false,true)}});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if($('side').classList.contains('open')){navOpen(false);const target=document.getElementById(a.hash.slice(1));if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}}}));
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)document.querySelectorAll('#sideNav a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})})},{rootMargin:'-90px 0px -60% 0px',threshold:0});
+  document.querySelectorAll('main>section').forEach(s=>observer.observe(s));
+ }
+ let redraw;
+ window.addEventListener('resize',()=>{clearTimeout(redraw);tipHide();redraw=setTimeout(drawAll,100);if(innerWidth>850)navOpen(false)});
+ document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tooltip]');if(el)tipShow(el)});
+ document.addEventListener('pointerout',e=>{const el=e.target.closest('[data-tooltip]');if(el&&!el.contains(e.relatedTarget))tipHide()});
+ document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tooltip]');if(el)tipShow(el)});
+ document.addEventListener('focusout',e=>{if(e.target.closest('[data-tooltip]'))tipHide()});
+ document.addEventListener('scroll',tipHide,true);
+ if(document.fonts)document.fonts.ready.then(drawAll);
+});
+
+</script>
+</body>
+</html>
